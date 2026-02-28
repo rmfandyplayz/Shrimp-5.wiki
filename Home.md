@@ -1,1 +1,1 @@
-this is more of a ui scripts reference lol
+this is a place to document what my ui scripts actually do cuz i cant phucking remember after like 2 days :sadge:
