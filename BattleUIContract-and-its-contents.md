@@ -1,8 +1,8 @@
 the battle contract is the agreement between the game's logic, and the game's ui. the game's ui will expect certain things to be received from the game's logic, and in return, the game's logic will expect that the ui responds correctly.
 
 overview of the contents of `BattleUIContract`:
-- `BattleEventType`: specifies what kind of event the ui should handle. basically tells ui what part of the ui should be updated
 - `BattleEvent`: a bundle of data that game logic will send to ui. contains stuff like the `BattleEventType`, the target and the source, initial and final values, and a section to send extra, miscellaneous data in case it's needed
+  - has a `BattleEventType`: specifies what kind of event the ui should handle. basically tells ui what part of the ui should be updated
 - `BattleSetupData`: a bundle of data (specifically `ShrimpState`) sent at the beginning of the battle so that the ui can display things correctly initially
 - `IBattleUI`: probably only gonna be inherited by one script (which is `BattleUIManager`). inheritors of this interface will serve as the communication between logic/ui. logic will communicate to ui via the `QueueEvent()` function
 - `IBattleCommands`: this is the way for ui to communicate user inputs to logic. **TODO: may want to elaborate on this as we flesh out ui inputs more**
