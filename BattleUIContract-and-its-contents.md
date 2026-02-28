@@ -6,4 +6,5 @@ overview of the contents of `BattleUIContract`:
 - `BattleSetupData`: a bundle of data (specifically `ShrimpState`) sent at the beginning of the battle so that the ui can display things correctly initially
 - `IBattleUI`: probably only gonna be inherited by one script (which is `BattleUIManager`). inheritors of this interface will serve as the communication between logic/ui. logic will communicate to ui via the `QueueEvent()` function
 - `IBattleCommands`: this is the way for ui to communicate user inputs to logic. **TODO: may want to elaborate on this as we flesh out ui inputs more**
-- `IBattleEventHandler`: inherited by handler scripts. see [this page](https://example.com) for more info 
+- `IBattleEventHandler`: inherited by handler scripts. see [this page](https://github.com/rmfandyplayz/Shrimp-5/wiki/BattleUIManager,-handler-scripts,-and-minion-scripts#battle-event-handlers-inheritors-of-ibattleeventhandler) for more info 
+- `BattleKeys`: a dictionary of agreed-upon string names to things like root paths and registry naming of different things. this is so there are no magic strings when doing stuff with registry namings (and also everything is organized in one place)
