@@ -24,3 +24,5 @@ in a giant corporation, these scripts would be like the employees. they are spec
 
 on their own, they will do absolutely nothing, except maybe doing initialization on start/awake. they are to only do something when told by event handlers. **in other words, these scripts just contain utility functions to change certain parts of the ui at will**
 
+these scripts don't need to be organized into anywhere specific, since they actually do the work of changing ui (which means they might be in different places)
+
