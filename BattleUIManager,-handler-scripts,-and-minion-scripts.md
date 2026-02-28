@@ -22,7 +22,7 @@ as stated before, any handlers created should be referenced by `BattleUIManager`
 ## minion/worker scripts
 in a giant corporation, these scripts would be like the employees. they are specialized and each will do either one thing, or a few things. for example, `CommandBox` will handle all visual updates for the elements that go on the bottom of the screen.
 
-on their own, they will do absolutely nothing, except maybe doing initialization on start/awake. they are to only do something when told by event handlers. **in other words, these scripts just contain utility functions to change certain parts of the ui at will**
+on their own, they will do absolutely nothing, except maybe doing initialization on start/awake. they are to only do something when told by event handlers. **in other words, these scripts just contain utility functions to change certain parts of the ui at will**, and they will be referenced by handler scripts
 
 these scripts don't need to be organized into anywhere specific, since they actually do the work of changing ui (which means they might be in different places)
 
