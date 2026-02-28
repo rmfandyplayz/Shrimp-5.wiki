@@ -6,4 +6,4 @@ overview of the contents of `BattleUIContract`:
 - `BattleSetupData`: a bundle of data (specifically `ShrimpState`) sent at the beginning of the battle so that the ui can display things correctly initially
 - `IBattleUI`: probably only gonna be inherited by one script (which is `BattleUIManager`). inheritors of this interface will serve as the communication between logic/ui. logic will communicate to ui via the `QueueEvent()` function
 - `IBattleCommands`: this is the way for ui to communicate user inputs to logic. **TODO: may want to elaborate on this as we flesh out ui inputs more**
-- `IBattleEventHandler`: inherited by 
+- `IBattleEventHandler`: inherited by handler scripts. see [this page](https://example.com) for more info 
