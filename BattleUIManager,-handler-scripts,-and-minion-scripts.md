@@ -11,7 +11,7 @@ there is only one BattleUIManager copy in any scene, and any applicable handlers
 <img width="483" height="65" alt="example of BattleUIManager hiearchy in a scene" src="https://github.com/user-attachments/assets/a969db71-b686-42a5-af99-1dac897da9a9" /><br>
 
 ## battle event handlers (inheritors of `IBattleEventHandler`)
-a handler is like an underling of `BattleUIManager`, but a master of minion scripts. a handler script determines if it is able to process a given `BattleEvent`. if it could, then it will do so in its coroutine. `BattleUIManager` will wait for the handler to finish its task before proceeding to the next.
+a handler is like an underling of `BattleUIManager`, but a master of [minion scripts](https://github.com/rmfandyplayz/Shrimp-5/wiki/BattleUIManager,-handler-scripts,-and-minion-scripts#minionworker-scripts). a handler script determines if it is able to process a given `BattleEvent`. if it could, then it will do so in its coroutine. `BattleUIManager` will wait for the handler to finish its task before proceeding to the next.
 
 each handler will inherit from `IBattleEventHandler`, which is a part of `BattleUIContract`. recall that `IBattleEventHandler` has three functions: *bool* `CanHandle()`, *IEnumerator* `HandleEvent()`, and *void* `ForceSkip()`. `CanHandle()` tells battle ui manager whether or not this handler can take care of the current event at hand. `HandleEvent()` will process the event until it's finished. and in the event that the player is impatient and wants to skip the beautifully crafted animations we've made, `ForceSkip()` will skip animations and apply any changes immediately
 
