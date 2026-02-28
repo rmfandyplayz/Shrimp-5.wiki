@@ -1,0 +1,26 @@
+in a battle scene, there will be three types of scripts that handle all the ui magic.
+- `BattleUIManager`
+- battle event handlers (which all will inherit `IBattleEventHandler`)
+- minion/worker scripts
+
+## `BattleUIManager`
+`BattleUIManager` is the master script that communicates with logic code, and reacts depending on what game logic requests. logic requests are received and stored in a queue, which will be subsequently dequeued as needed. when processing an event, the code will look through the list of referenced handlers, and find the first handler that can take care of the current `BattleEvent` at hand.
+
+there is only one BattleUIManager copy in any scene, and any applicable handlers will be attached onto an empty child object, and referenced. the below is a picture of how that could look like
+
+<img width="483" height="65" alt="example of BattleUIManager hiearchy in a scene" src="https://github.com/user-attachments/assets/a969db71-b686-42a5-af99-1dac897da9a9" /><br>
+
+each handler will inherit from `IBattleEventHandler`, which is a part of `BattleUIContract`. recall that `IBattleEventHandler` has two functions: `CanHandle` (`bool`) and `HandleEvent` (`IEnumerator`). `CanHandle` tells battle ui manager whether or not this handler can take care of the current event at hand. `HandleEvent` will process the event until it's finished.
+
+## battle event handlers (inheritors of `IBattleEventHandler`)
+a handler is like an underling of `BattleUIManager`, but a master of minion scripts. a handler script determines if it is able to process a given `BattleEvent`. if it could, then it will do so in its coroutine. `BattleUIManager` will wait for the handler to finish its task before proceeding to the next.
+
+event handlers itself should ideally *not* do the actual visual updates (i.e. change the value of a healthbar). that should be the job of the minion/worker scripts.
+
+as stated before, any handlers created should be referenced by `BattleUIManager`, and should be an empty object that is a child of `BattleUIManager`
+
+## minion/worker scripts
+in a giant corporation, these scripts would be like the employees. they are specialized and each will do either one thing, or a few things. for example, `CommandBox` will handle all visual updates for the elements that go on the bottom of the screen.
+
+on their own, they will do absolutely nothing, except maybe doing initialization on start/awake. they are to only do something when told by event handlers. **in other words, these scripts just contain utility functions to change certain parts of the ui at will**
+
