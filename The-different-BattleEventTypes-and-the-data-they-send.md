@@ -20,3 +20,23 @@ Here are all the `BattleEventType`s available:
 | `PlaySound` | Replace Text |
 | `GenericEffect` | Replace Text |
 | `CameraShake` | Replace Text |
+
+\
+Each `BattleEvent` acts like a chunk of data. The event contains the following possible fields:
+| Data & Data Type  | Description |
+| ------------- | ------------- |
+| `eventType` *(BattleEventType)* | An identifier for what kind of event this is. Refer to the above table for a list of possible `BattleEventType`s |
+| `sourceId` *(string)* | The character that is responsible, or the cause of something |
+| `targetId` *(string)* | The character that is the target of something |
+| `moveId` *(string)* | The move that was used by a character in the scene |
+| `flavorText` *(string)* | The ID of the flavor text to display, or a custom text to display |
+| `deltaValue` *(int)* | How much some int value changed |
+| `finalValue` *(int)* | The final state of some int value |
+| `maxValue` *(int)* | The max of some int value |
+| `ints` *(List\<int\>)* | A junk drawer of extra `int` data that is necessary for the UI to function |
+| `floats` *(List\<float\>)* | A junk drawer of extra `float` data that is necessary for the UI to function |
+| `strings` *(List\<string\>)* | Junk drawer of `string`s |
+| `bools` *(List\<bool\>)* | Junk drawer of `bool`s |
+
+
+
