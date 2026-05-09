@@ -42,7 +42,25 @@ Each `BattleEvent` acts like a chunk of data. The event contains the following p
 
 
 # `EventType` data sending specifications
-Because each `EventType` will send different information to the UI, 
+Because each `EventType` will send different information to the UI, the UI will need to know exactly what fields contain what data. List of what kinds of data each event will send:
+
+\
+Example: `Attack` (owen, delete this later and replace with ur own) 
+- `sourceID`: The character performing the attack
+- `targetID`: The character receiving the attack
+- `moveID`: The move that the character performing the attack used
+- `flavorText`: (optional) Any special text to show
+- `deltaValue`: How much `targetID`'s HP changed
+- `finalValue`: `targetID`'s final HP value
+- `maxValue`: `targetID`'s max HP
+- `ints`: A multi-attack means the attack animation will need to be played 3 times
+
+\
+Another EventType here
+- data type 1
+- data type 2
+
+
 
 
 
