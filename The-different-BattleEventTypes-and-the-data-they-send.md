@@ -38,5 +38,11 @@ Each `BattleEvent` acts like a chunk of data. The event contains the following p
 | `strings` *(List\<string\>)* | Junk drawer of `string`s |
 | `bools` *(List\<bool\>)* | Junk drawer of `bool`s |
 
+**NOTE** that each of those fields in the above list may or may not be used depending on the event type. For example, a `BattleWon` event will simply not contain any other data, since it's not necessary. However, an `Attack` event will probably contain a source ID, a target ID, final value, delta value, max value, and move ID. On top of that, depending on the move, it may also need to send UI extra information to function correctly. 
+
+
+# `EventType` data sending specifications
+Because each `EventType` will send different information to the UI, 
+
 
 
