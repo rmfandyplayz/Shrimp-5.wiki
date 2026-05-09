@@ -1,3 +1,4 @@
+# Event types and the contents of a `BattleEvent`
 When sending `BattleEvent`s, the UI must know what type of event it's supposed to handle, which is what `BattleEventType` is for.
 There are a variety of `BattleEventType`, and each type will mean that the `BattleEvent` it's bundled with will contain different data.
 
@@ -40,11 +41,12 @@ Each `BattleEvent` acts like a chunk of data. The event contains the following p
 
 **NOTE** that each of those fields in the above list may or may not be used depending on the event type. For example, a `BattleWon` event will simply not contain any other data, since it's not necessary. However, an `Attack` event will probably contain a source ID, a target ID, final value, delta value, max value, and move ID. On top of that, depending on the move, it may also need to send UI extra information to function correctly. 
 
+In other words, it simply could've been the case that there would be absolutely nothing else except for the junk drawer of miscellaneous data. However, that probably wouldn't be the best idea.
 
+<br> <br>
 # `EventType` data sending specifications
 Because each `EventType` will send different information to the UI, the UI will need to know exactly what fields contain what data. List of what kinds of data each event will send:
 
-\
 Example: `Attack` (owen, delete this later and replace with ur own) 
 - `sourceID`: The character performing the attack
 - `targetID`: The character receiving the attack
