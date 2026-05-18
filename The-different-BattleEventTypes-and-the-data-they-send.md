@@ -18,7 +18,7 @@ Here are all the `BattleEventType`s available:
 | `TakeDamage` | Tells the UI that a shrimp took damage |
 | `Attack` | Tells the UI that a shrimp attacked|
 | `LogMessage` | Replace Text |
-| `PlaySound` | Plays a sound effect |
+| `PlaySound` | Plays a sound effect (not sure why it's needed tbh) |
 | `GenericEffect` | Lowk idk the real purpose of this it's just here in case ig lol |
 | `CameraShake` | Shakes the camera (pretty self explanatory) |
 
