@@ -7,16 +7,16 @@ Here are all the `BattleEventType`s available:
 | Event Type  | Description |
 | ------------- | ------------- |
 | `BattleWon` | Tells the UI to do its thing for when the player wins a battle |
-| `BattleLost` | Same as the above, but for when the player loses a battle  |
-| `ChoosingMove` | Replace Text |
-| `SwitchingShrimp` | Replace Text |
-| `CharacterDied` | Replace Text |
-| `StatusApplied` | Replace Text |
-| `StatusRemoved` | Replace Text |
-| `AbilityTriggered` | Replace Text |
-| `Heal` | Replace Text |
-| `TakeDamage` | Replace Text |
-| `Attack` | Replace Text |
+| `BattleLost` | Same as the above, but for when the player loses a battle |
+| `ChoosingMove` | Tells the UI that the player is selecting a move. |
+| `SwitchingShrimp` | Tells the UI that the player is selecting a new shrimp to switch into |
+| `CharacterDied` | Tells the UI that a shrimp has died |
+| `StatusApplied` | Tells the UI that a status effect has been applied to a shrimp |
+| `StatusRemoved` | Tells the UI that a status effect has been removed from a shrimp|
+| `AbilityTriggered` | Tells the UI that a shrimp's ability triggered |
+| `Heal` | Tells the UI that a shrimp healed HP |
+| `TakeDamage` | Tells the UI that a shrimp took damage |
+| `Attack` | Tells the UI that a shrimp attacked|
 | `LogMessage` | Replace Text |
 | `PlaySound` | Replace Text |
 | `GenericEffect` | Replace Text |
@@ -47,22 +47,53 @@ In other words, it simply could've been the case that there would be absolutely 
 # `EventType` data sending specifications
 Because each `EventType` will send different information to the UI, the UI will need to know exactly what fields contain what data. List of what kinds of data each event will send:
 
-Example: `Attack` (owen, delete this later and replace with ur own) 
-- `sourceID`: The character performing the attack
-- `targetID`: The character receiving the attack
-- `moveID`: The move that the character performing the attack used
-- `flavorText`: (optional) Any special text to show
-- `deltaValue`: How much `targetID`'s HP changed
-- `finalValue`: `targetID`'s final HP value
-- `maxValue`: `targetID`'s max HP
-- `ints`: A multi-attack means the attack animation will need to be played 3 times
+`BattleWon`
+- No information is sent other than the eventType
 
 \
-Another EventType here
-- data type 1
-- data type 2
+`BattleLost`
+- No information is sent other than the eventType
 
+\
+`ChoosingMove`
+- No information is sent other than the eventType
 
+\
+`SwitchingShrimp`
+- `sourceID`: The shrimp being switched in 
 
+\
+`CharacterDied`
+- `sourceID`: The shrimp that died
 
+\
+`StatusApplied`
+- `sourceID`: The shrimp the status is being applied to
+- `strings`: A list with 1 string item that is the ID of the status being applied
 
+\
+`StatusRemoved`
+- `sourceID`: The shrimp the status is being removed from
+- `strings`: A list with 1 item that is the ID of the status being removed
+
+\
+`AbilityTriggered`
+- `sourceID`: The shrimp whose ability is triggering
+- `strings`: A list with 1 item that is the ID of the ability being triggered
+
+\
+`Heal`
+- `sourceID`: The shrimp that is healing
+- `deltaValue`: The amount of HP `sourceID` healed
+- `finalValue`: `sourceId's` final HP value after healing
+
+\
+`TakeDamage`
+- `sourceID`: The shrimp taking damage
+- `deltaValue`: How much damage `sourceID` took
+- `finalValue`: `sourceId's`'s final HP value after taking damage
+
+\
+`Attack`
+- `sourceID`: The shrimp performing the attack
+- `moveID`: The attack being used
