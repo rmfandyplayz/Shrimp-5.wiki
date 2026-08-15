@@ -1,4 +1,4 @@
-the battle contract is the agreement between the game's logic, and the game's ui. the game's ui will expect certain things to be received from the game's logic, and in return, the game's logic will expect that ui code responds correctly.
+the battle contract is the agreement between the game's logic, and the game's ui. the ui will expect certain things from the game's logic, and in return, game logic will expect that ui responds correctly.
 
 overview of the contents of `BattleUIContract`:
 - `BattleEvent`: a bundle of data that game logic will send to ui. contains stuff like the `BattleEventType`, the target and the source, initial and final values, and a section to send extra, miscellaneous data in case it's needed
