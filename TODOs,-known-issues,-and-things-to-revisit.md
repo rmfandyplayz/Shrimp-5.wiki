@@ -10,26 +10,6 @@ the scripts all exist and compile. most of what's left is dragging things into t
 
 ## battle scene (`Assets/Testing/UITestNoTouchie.unity`)
 
-### ⚠️ the `handlerScripts` list is wired wrong right now
-
-this one silently half-works, so it's worth calling out first. the list on `BattleUIManager` currently reads:
-
-| slot | points at |
-| --- | --- |
-| 0 | `CommandBoxHandler` (from the prefab) |
-| 1 | `CommandBoxHandler` again |
-| 2 | `CommandBoxHandler` again |
-| 3 | `CommandBoxHandler` again |
-| 4 | `CommandBoxHandler` again |
-
-array size is **5** and every element resolves to the same component. all six handler components *are* on the object, but only `CommandBoxHandler` is registered — so `ChoosingMove` and `LogMessage` work and **every other event type logs "no handler found"** and does nothing.
-
-this is the classic unity array-resize thing: growing the array copies the last element into the new slots, and they stay that way until each one is individually assigned.
-
-**fix:** set size to 6, then drag each of the six handlers into its own slot. worth expanding the list afterwards to confirm six *different* names.
-
-### still to do in that scene
-
 - **handler → minion refs are all unset.** `CombatHandler`, `StatusHandler` and `RosterHandler` each need `commandBox` + `infoDisplays`; `BattleEndHandler` needs `commandBox`; `MiscEffectHandler` needs an `audioSource`. (`uiManager` can stay blank — `BattleEventHandlerBase` finds it with `GetComponentInParent` as long as handlers are children of `BattleUIManager`.)
 - **the minion scripts aren't in the scene at all yet.** nothing exists for: `ShrimpInfoDisplay` ×2, `InfoDisplayGroup`, `HealthBar`, `StatusIconList` + `StatusIcon`, `DialoguePanel`, `SelectionPanel` ×2, `SelectionTile`.
 - **`CommandBox` needs splitting into panels.** it's a coordinator now — it wants `panelScripts` filled plus the three specific refs (`dialoguePanel`, `moveSelectionPanel`, `shrimpSelectionPanel`). the existing `Dialogue` / `MoveSelection` / `CharacterSelection` objects in the canvas are the natural homes.
