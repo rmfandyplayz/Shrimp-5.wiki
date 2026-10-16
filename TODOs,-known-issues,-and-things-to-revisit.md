@@ -6,8 +6,6 @@ last swept: **2026-10-16** (battle scene + misc; the settings screen section is 
 
 # 1. andy's list (scene + project setup)
 
-the scripts all exist and compile. most of what's left is dragging things into the inspector.
-
 ## battle scene (`Assets/Testing/UITestNoTouchie.unity`)
 
 what's left:
