@@ -10,20 +10,11 @@ the scripts all exist and compile. most of what's left is dragging things into t
 
 ## battle scene (`Assets/Testing/UITestNoTouchie.unity`)
 
-**wired and running.** every handler and minion is in, all refs are set, and a play-mode pass through every event type ran with no exceptions. it's an ugly debug layout on purpose, the visuals are yours. how it's split up:
-
-- the real ui went into the two prefabs: `UI (Canvas)` got the panel scripts on `Dialogue` / `MoveSelection` / `CharacterSelection` / every tile, plus a new `InfoDisplays` object (enemy top-left, player bottom-right). `BattleUIManager` got `BattleUIInput`, and an `AudioSource` on `MiscEffectHandler`
-- a prefab can't point into another prefab, so the handler → `CommandBox` / `InfoDisplayGroup` refs and `BattleUIInput.commandBox` are **scene overrides**. any new battle scene has to re-wire those
-- debug-only stuff lives in the scene only, never the prefabs: `BattleDebug` (the driver + a fake 3v3 of `ShrimpState`s) and `DebugCanvas` (a button grid for every event, navigable with the arrow keys like any other button)
-- the driver now inits the fake battle by itself on play, and fakes the logic's own bookkeeping (hp and the status list live on the `ShrimpState`), so spamming buttons stacks properly. `target: side` / `target: next` pick who events hit
-
 what's left:
-
-- **all the visuals.** a few things i touched that you'll want to restyle: the 6 existing tiles got a yellow `selectedColor` (the default 96% white made the cursor invisible), and `Textbox`'s right edge moved in 130px to make room for the new `MoveIcon`
-- **`BattleEndHandler`'s win/lose UnityEvents are empty.** what happens after a battle is a scene decision. remember `Die()` has them inverted (see owen's list)
-- **camera shake does nothing visible.** it shakes `Main Camera` by 0.3 units, and a screen-space-overlay canvas ignores the camera completely. needs a decision: point `shakeTarget` at a ui root (and bump the strength to pixels), or move the battle canvas to screen-space-camera
-- **`MiscEffectHandler.genericEffects` is empty**, so `GenericEffect` just logs "nothing bound". the debug button sends `debug.effect`
-- **missing art:** `Art/UI/icon.category.attack` / `.healing` / `.effect` (the move category icons `MoveCategory` asks for) don't exist, and `PlaySound` asks for `Audio/SFX/bonk`. everything falls back to placeholders and logs once
+- **`BattleEndHandler`'s win/lose UnityEvents are empty.** decide what happens when this event fires. note: `Die()` has them inverted (see owen's list)
+- **camera shake effectively does nothing**. does thing through code, but cannot be observed
+- **`MiscEffectHandler.genericEffects` is empty**; generic effect will do nothing for now
+- **missing art:** `Art/UI/icon.category.attack` / `.healing` / `.effect` (the move category icons `MoveCategory` asks for) don't exist, and `PlaySound` asks for `Audio/SFX/bonk`. everything will be placeholder
 
 ## settings screen (`Assets/Scenes/MainMenu.unity`)
 
