@@ -1,6 +1,6 @@
 running list of what's left, what's broken, and what we've deliberately punted on. split by who has to do something about it.
 
-last swept: **2026-08-30**, against the state of the repo at that point. if something here looks wrong it's probably because it got fixed and nobody updated this page — re-check before trusting it.
+last swept: **2026-10-16** (battle scene + misc; the settings screen section is still from 2026-08-30), against the state of the repo at that point. if something here looks wrong it's probably because it got fixed and nobody updated this page — re-check before trusting it.
 
 ---
 
@@ -10,16 +10,24 @@ the scripts all exist and compile. most of what's left is dragging things into t
 
 ## battle scene (`Assets/Testing/UITestNoTouchie.unity`)
 
-- **handler → minion refs are all unset.** `CombatHandler`, `StatusHandler` and `RosterHandler` each need `commandBox` + `infoDisplays`; `BattleEndHandler` needs `commandBox`; `MiscEffectHandler` needs an `audioSource`. (`uiManager` can stay blank — `BattleEventHandlerBase` finds it with `GetComponentInParent` as long as handlers are children of `BattleUIManager`.)
-- **the minion scripts aren't in the scene at all yet.** nothing exists for: `ShrimpInfoDisplay` ×2, `InfoDisplayGroup`, `HealthBar`, `StatusIconList` + `StatusIcon`, `DialoguePanel`, `SelectionPanel` ×2, `SelectionTile`.
-- **`CommandBox` needs splitting into panels.** it's a coordinator now — it wants `panelScripts` filled plus the three specific refs (`dialoguePanel`, `moveSelectionPanel`, `shrimpSelectionPanel`). the existing `Dialogue` / `MoveSelection` / `CharacterSelection` objects in the canvas are the natural homes.
-- **move select needs the dialogue panel to stay visible**, otherwise move details have nowhere to render. `showDialogueDuringMoveSelect` handles this in code but the layout has to not hide it.
-- **`BattleUIInput` isn't in the scene.** without it nothing can submit a move to the game logic.
-- **`BattleUIDebugDriver` isn't in the scene.** worth adding early — the logic layer can't currently drive a real battle (see owen's list), so its right-click menu is the only way to test any of this.
+**wired and running.** every handler and minion is in, all refs are set, and a play-mode pass through every event type ran with no exceptions. it's an ugly debug layout on purpose, the visuals are yours. how it's split up:
+
+- the real ui went into the two prefabs: `UI (Canvas)` got the panel scripts on `Dialogue` / `MoveSelection` / `CharacterSelection` / every tile, plus a new `InfoDisplays` object (enemy top-left, player bottom-right). `BattleUIManager` got `BattleUIInput`, and an `AudioSource` on `MiscEffectHandler`
+- a prefab can't point into another prefab, so the handler → `CommandBox` / `InfoDisplayGroup` refs and `BattleUIInput.commandBox` are **scene overrides**. any new battle scene has to re-wire those
+- debug-only stuff lives in the scene only, never the prefabs: `BattleDebug` (the driver + a fake 3v3 of `ShrimpState`s) and `DebugCanvas` (a button grid for every event, navigable with the arrow keys like any other button)
+- the driver now inits the fake battle by itself on play, and fakes the logic's own bookkeeping (hp and the status list live on the `ShrimpState`), so spamming buttons stacks properly. `target: side` / `target: next` pick who events hit
+
+what's left:
+
+- **all the visuals.** a few things i touched that you'll want to restyle: the 6 existing tiles got a yellow `selectedColor` (the default 96% white made the cursor invisible), and `Textbox`'s right edge moved in 130px to make room for the new `MoveIcon`
+- **`BattleEndHandler`'s win/lose UnityEvents are empty.** what happens after a battle is a scene decision. remember `Die()` has them inverted (see owen's list)
+- **camera shake does nothing visible.** it shakes `Main Camera` by 0.3 units, and a screen-space-overlay canvas ignores the camera completely. needs a decision: point `shakeTarget` at a ui root (and bump the strength to pixels), or move the battle canvas to screen-space-camera
+- **`MiscEffectHandler.genericEffects` is empty**, so `GenericEffect` just logs "nothing bound". the debug button sends `debug.effect`
+- **missing art:** `Art/UI/icon.category.attack` / `.healing` / `.effect` (the move category icons `MoveCategory` asks for) don't exist, and `PlaySound` asks for `Audio/SFX/bonk`. everything falls back to placeholders and logs once
 
 ## settings screen (`Assets/Scenes/MainMenu.unity`)
 
-keybinding is further along than the battle scene. what's done: all 8 `KeybindRow` components exist with the correct `keybind` picked (no duplicates, no gaps), and `KeybindEditSession` is on the `SettingsMenu` object, which is an ancestor of the rows — so both `GetComponentInParent` (from rows) and `GetComponentInChildren` (from `SettingsMenu`) resolve it. nothing to fix there.
+what's done (as of 2026-08-30, not re-checked since andy's mid-rework): all 8 `KeybindRow` components exist with the correct `keybind` picked (no duplicates, no gaps), and `KeybindEditSession` is on the `SettingsMenu` object, which is an ancestor of the rows — so both `GetComponentInParent` (from rows) and `GetComponentInChildren` (from `SettingsMenu`) resolve it. nothing to fix there.
 
 what's left:
 
@@ -87,10 +95,12 @@ nothing here is blocking, just things we've deliberately left.
 
 **`BattleUIModel.cs` is 100% commented out.** every line. it references a dead design (`IBattleUIModel`, `BattleSnapshot`, `ButtonData`) whose types don't exist anywhere. safe to delete once owen confirms.
 
-**there is no test suite.** the test-framework package is installed but there are no test assemblies or test files, and no asmdefs. the only automated check is `python Tools/compilecheck.py`, which compiles everything against unity's assemblies and exits non-zero on any error. it does **not** catch anything about scene wiring, which is where most of the remaining risk lives.
+**there is no test suite.** the test-framework package is installed but there are no test assemblies or test files, and no asmdefs. the automated check is `python Tools/compilecheck.py`, which compiles everything against unity's assemblies and exits non-zero on any error. **it's currently broken:** `dotnet build` dies with `MSB3107` on the `Assembly-CSharp-firstpass.csproj` project reference before compiling anything.
+
+**the unity cli can drive the editor now.** `com.unity.pipeline` was added to the manifest (2026-10-16), so with unity open, `unity command ...` can edit scenes/prefabs, recompile, enter play mode and screenshot the game view. that's how the battle scene got wired and tested. it's an experimental package (`0.8.0-exp.1`), so if it ever causes trouble it's safe to remove
 
 **no wiki page for the keybinding system yet.** the pending-edit model (edits don't go live until you leave the settings screen, so you can't bind everything to one key and lock yourself out) is probably the least guessable thing in the UI layer and deserves its own page.
 
 ---
 
-*written by Claude Opus 5. findings verified against the repo, not recalled — but re-check anything here before acting on it, since the code moves faster than the wiki.*
+*written by Claude Opus 5, battle scene section rewritten by Claude Opus 5.5. findings verified against the repo, not recalled — but re-check anything here before acting on it, since the code moves faster than the wiki.*

@@ -11,7 +11,7 @@ all of these live in `Assets/Scripts/UI/Battle/BattleEventHandlers/` and inherit
 | `CommandBoxHandler` | `ChoosingMove`, `LogMessage` | fills the move + shrimp buttons, hands control to the player, and waits for them to pick something. also says plain designer-written log lines |
 | `CombatHandler` | `Attack`, `TakeDamage`, `Heal` | says the line first, then flinch/heal reaction, then moves the hp bar. in that order on purpose so you read what happened before the number changes |
 | `StatusHandler` | `StatusApplied`, `StatusRemoved`, `AbilityTriggered` | adds/drops status icons on the right info display, says the line |
-| `RosterHandler` | `SwitchingShrimp`, `CharacterDied` | KO reaction, and repointing an info display at whoever just switched in |
+| `RosterHandler` | `SwitchingShrimp`, `CharacterDied` | KO reaction, and repointing an info display at whoever just switched in. also binds both displays to the starting shrimp when the manager fires `BattleInitialized` (the logic never sends a "battle started" event, so without this the displays stay blank until the first switch) |
 | `BattleEndHandler` | `BattleWon`, `BattleLost` | says the result, holds it, then fires a UnityEvent so the scene decides what comes next (results screen, transition out, whatever) |
 | `MiscEffectHandler` | `PlaySound`, `GenericEffect`, `CameraShake` | the junk drawer. `GenericEffect` is an inspector list of id → UnityEvent, so designers can ask for one-offs without anyone writing a new event type |
 
@@ -53,7 +53,8 @@ not really minions since they're static, but they're where the shared logic live
 | `BattleSide` | works out whether a shrimp id is player or enemy. pluggable via `IShrimpSideParser` so the id format can change without touching callers |
 | `MoveCategory` | attack / healing / effect classification + the icon that goes with it |
 | `ICommandBoxPanel` | the interface `CommandBox` uses to talk to its panels |
-| `BattleUIDebugDriver` | test rig — right click the component in play mode to fire any event type by hand |
+| `BattleUIDebugDriver` | test rig — fakes a 3v3 battle on play and fires any event type by hand, either from the right-click menu or the on-screen buttons. fakes the logic's bookkeeping too (hp + status list on the `ShrimpState`) so repeated events stack |
+| `BattleDebugPanel` | the on-screen button grid for the driver. buttons are plain unity `Button`s wired in the inspector; this just shows who events are pointed at and puts the cursor back on a button whenever the selection falls off screen |
 
 ## the animation thing
 every visual method on a minion takes an optional `Action onComplete`, and handlers wait on it via `WaitFor`. right now they all call back immediately since nothing's animated.
